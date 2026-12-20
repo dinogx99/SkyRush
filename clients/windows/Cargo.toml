@@ -1,0 +1,82 @@
+[package]
+name = "skyrush-windows"
+description = "SkyRush client for Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "skyrush-windows"
+path = "src/main.rs"
+
+# The agent on the screen: its own pointer, the box it writes in, and the
+# microphone (src/overlay).
+[[bin]]
+name = "skyrush-overlay"
+path = "src/bin/overlay.rs"
+
+# Win32 test target for the end-to-end test on windows-latest: a window with
+# a text field, a password field and a button. On other OSes it only says so.
+[[bin]]
+name = "skyrush-fixture"
+path = "src/bin/fixture.rs"
+
+[dependencies]
+skyrush-client-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# Microsoft's own projection of the Windows API, pinned exactly (Cargo.lock
+# holds every transitive crate with its checksum). Only the features used.
+# Checked: 0.62.2, published 2025-10-06 by Microsoft (microsoft/windows-rs),
+# MIT OR Apache-2.0, no build script in `windows` itself.
+[target.'cfg(windows)'.dependencies.windows]
+version = "=0.62.2"
+features = [
+    "Foundation",
+    "Graphics",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+# Points and matrices of Direct2D, by the same authors; `windows` itself
+# already depends on it.
+[target.'cfg(windows)'.dependencies.windows-numerics]
+version = "=0.3.1"

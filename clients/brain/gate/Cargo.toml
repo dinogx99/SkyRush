@@ -1,0 +1,18 @@
+[package]
+name = "skyrush-gate"
+description = "SkyRush brain safety gate in Rust: deny text and key-combination rules, verdict for verdict with the Python gate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+skyrush-lines.workspace = true
+skyrush-pycompat.workspace = true
+regex.workspace = true
+fancy-regex.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

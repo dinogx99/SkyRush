@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install --disable-pip-version-check -e ".[dev,voice,local-stt]" ruff==0.17.8
+      - name: Lint
+        run: |
+          .venv\Scripts\python.exe -m ruff check src tests
+          .venv\Scripts\python.exe -m ruff format --check src tests
+      - name: Tests (offline)
+        run: .venv\Scripts\python.exe -m pytest -p no:cacheprovider
+
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Format, lint and test
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --check --manifest-path clients/Cargo.toml
+          cargo clippy --locked --manifest-path clients/Cargo.toml --workspace --all-targets -- -D warnings
+          cargo test --locked --manifest-path clients/Cargo.toml
