@@ -79,4 +79,4 @@ features = [
 # Points and matrices of Direct2D, by the same authors; `windows` itself
 # already depends on it.
 [target.'cfg(windows)'.dependencies.windows-numerics]
-version = "=0.3.1"
+version = "=0.101.0"
