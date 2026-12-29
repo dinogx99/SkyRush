@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<title>SkyRush · A voice command opens Notepad and types hello on Windows 11.</title>
+<rect x="0" y="0" width="1200" height="340" rx="0" fill="#101E33"/>
+<g transform="translate(52 55)"><rect x="0" y="0" width="80" height="80" rx="18" fill="#64E3D8"/><path d="M12 40H20L27 25L36 57L45 14L54 50L61 40H69" stroke="#101E33" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="51" y="235" text-anchor="start" fill="#F4FDFF" font-family="Arial, sans-serif" font-size="99" font-weight="600">SkyRush</text><text x="55" y="290" text-anchor="start" fill="#B8CADC" font-family="Arial, sans-serif" font-size="28" font-weight="600">Windows 11   /   EN + AR</text>
+<rect x="553" y="164.0" width="7" height="10" rx="3" fill="#64E3D8"/>
+<rect x="567" y="155.0" width="7" height="28" rx="3" fill="#64E3D8"/>
+<rect x="581" y="145.5" width="7" height="47" rx="3" fill="#64E3D8"/>
+<rect x="595" y="159.5" width="7" height="19" rx="3" fill="#64E3D8"/>
+<rect x="609" y="152.0" width="7" height="34" rx="3" fill="#64E3D8"/>
+<rect x="623" y="138.0" width="7" height="62" rx="3" fill="#64E3D8"/>
+<rect x="637" y="126.0" width="7" height="86" rx="3" fill="#64E3D8"/>
+<rect x="651" y="156.5" width="7" height="25" rx="3" fill="#64E3D8"/>
+<rect x="665" y="144.5" width="7" height="49" rx="3" fill="#64E3D8"/>
+<rect x="679" y="157.0" width="7" height="24" rx="3" fill="#64E3D8"/>
+<rect x="693" y="162.5" width="7" height="13" rx="3" fill="#64E3D8"/>
+<rect x="756" y="62" width="375" height="217" rx="15" fill="#F4FDFF"/><rect x="756" y="62" width="375" height="56" rx="14" fill="#A6C8FF"/><text x="784" y="100" text-anchor="start" fill="#101E33" font-family="Arial, sans-serif" font-size="27" font-weight="600">Notepad</text><text x="786" y="199" text-anchor="start" fill="#101E33" font-family="Consolas, sans-serif" font-size="47" font-weight="600">hello</text><path d="M929 157V207" stroke="#101E33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

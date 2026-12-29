@@ -1,20 +1,25 @@
-<p align="center"><img src="clients/windows/assets/logo.png" alt="" width="140"></p>
-<h1 align="center">SkyRush</h1>
-<p align="center"><strong>Control your Windows 11 desktop by voice, in English or Arabic.</strong></p>
+# <img src="assets/readme/icon.svg" width="36" alt="SkyRush icon"> SkyRush
+
+Control a Windows 11 desktop by voice in English or Arabic. Familiar commands run through built-in rules. Screen-guided tasks can use a local model or a provider you choose.
+
+<img src="assets/readme/hero.svg" width="100%" alt="A voice command opens Notepad and types hello on Windows 11.">
+
 <p align="center">
   <a href="https://github.com/dinogx99/SkyRush/releases/download/v1.0.0/SkyRush-1.0.0-windows-x64.zip"><img alt="Download SkyRush 1.0.0 for Windows x64" src="https://img.shields.io/badge/Download_Windows_x64-v1.0.0-087e70?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-314364?style=for-the-badge"></a>
 </p>
 <p align="center"><a href="#install">Install</a> · <a href="#first-commands">First commands</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy-and-control">Privacy</a> · <a href="#build-from-source">Build</a> · <a href="#troubleshooting">Help</a></p>
 
-Say **“Open Notepad and type hello”** and SkyRush opens the app and writes the word. Ask **“Circle the cheapest one”** and it needs to see the choices first. Both requests start in the same small floating bar. Familiar commands use built-in rules. Tasks that need context can use a vision model on your computer or a provider you choose.
-
-![Animated diagram of the request Draw a red heart on the screen, its parsed figure command and the resulting stroke](clients/windows/assets/command-trace.gif)
-
-*Illustrated command trace, using the [actual heart curve](clients/windows/src/overlay/figures.rs). The drawing sits above your apps. Say “Clear the drawing” to remove it.*
-
 > [!IMPORTANT]
 > SkyRush can read your screen and operate your mouse and keyboard. **Press Esc twice**, click the square stop button or say **“Stop”** to interrupt a task. For a first test, use a blank document and enable **Ask me before sending, deleting or closing** in Settings.
+
+## Try a first request
+
+| Say | What happens |
+| --- | --- |
+| “Open Notepad and type hello” | SkyRush opens the app and writes the word |
+| “Circle the cheapest one” | The assistant needs to see the options before drawing |
+| “Clear the drawing” | The overlay disappears |
 
 ## Install
 
@@ -68,6 +73,30 @@ Expect `True`. If it returns `False`, discard the download. The executable is un
 **Using the bar.** Drag it to reposition it. Click to toggle the microphone. Hover for the gear or right-click for settings. Turn off **Listen as soon as it starts** before a meeting. The agent tries to ignore conversation, but nearby speech can still trigger it. Its own pointer shows where it is working. When you use your mouse or keyboard, it waits for a pause.
 
 **Preview actions.** After setup, quit the running instance and start `.\SkyRush.exe --practice` from PowerShell in the app folder. This shows steps without clicking or typing. Practice mode still allows observation of the screen.
+
+![Animated diagram of the request Draw a red heart on the screen, its parsed figure command and the resulting stroke](clients/windows/assets/command-trace.gif)
+
+*Illustrated command trace, using the [actual heart curve](clients/windows/src/overlay/figures.rs). The drawing sits above your apps. Say “Clear the drawing” to remove it.*
+
+## Privacy and control
+
+Granting desktop access gives the agent broad control. The [safety gate](src/skyrush/safety/gate.py) combines explicit rules, target labels and a risk assessment. A low score cannot clear a hard denial. Payments and disabling Windows protection require confirmation. Enable extra prompts for sending, deleting and closing. Review recipients and content before allowing an email to go out.
+
+| Feature | What leaves the computer |
+|---|---|
+| Local speech and local reasoning | Audio and screen processing stay on the computer. Initial package and model downloads need network access. |
+| Web lookup | Search terms go to DuckDuckGo. Public pages receive requests without browser cookies. Set `web_lookup = false` to disable direct lookup. Actions in your browser still use its normal network connection. |
+| Hosted reasoning | Requests and screen content may go to the selected provider during a task. SkyRush asks before first use. |
+| Hosted transcription | Audio goes to a supported provider when **It also turns my voice into text** is enabled. |
+
+API keys are stored in Windows Credential Manager. Password masking depends on Windows identifying the field. Close sensitive windows before screen-based tasks. See the [security policy](SECURITY.md) for limitations and private reporting.
+
+<details>
+<summary>Hosted providers and settings</summary>
+
+The picker includes OpenAI, Google, Anthropic, DeepSeek, GLM, Qwen, Kimi, MiniMax, Grok, Mistral and OpenRouter. Model capabilities vary. **Think longer** can increase latency and cost. **Start with Windows** launches the bar when you sign in.
+
+</details>
 
 ## How it works
 
@@ -137,26 +166,6 @@ sequenceDiagram
     end
 ```
 
-## Privacy and control
-
-Granting desktop access gives the agent broad control. The [safety gate](src/skyrush/safety/gate.py) combines explicit rules, target labels and a risk assessment. A low score cannot clear a hard denial. Payments and disabling Windows protection require confirmation. Enable extra prompts for sending, deleting and closing. Review recipients and content before allowing an email to go out.
-
-| Feature | What leaves the computer |
-|---|---|
-| Local speech and local reasoning | Audio and screen processing stay on the computer. Initial package and model downloads need network access. |
-| Web lookup | Search terms go to DuckDuckGo. Public pages receive requests without browser cookies. Set `web_lookup = false` to disable direct lookup. Actions in your browser still use its normal network connection. |
-| Hosted reasoning | Requests and screen content may go to the selected provider during a task. SkyRush asks before first use. |
-| Hosted transcription | Audio goes to a supported provider when **It also turns my voice into text** is enabled. |
-
-API keys are stored in Windows Credential Manager. Password masking depends on Windows identifying the field. Close sensitive windows before screen-based tasks. See the [security policy](SECURITY.md) for limitations and private reporting.
-
-<details>
-<summary>Hosted providers and settings</summary>
-
-The picker includes OpenAI, Google, Anthropic, DeepSeek, GLM, Qwen, Kimi, MiniMax, Grok, Mistral and OpenRouter. Model capabilities vary. **Think longer** can increase latency and cost. **Start with Windows** launches the bar when you sign in.
-
-</details>
-
 ## Build from source
 
 Install Git, [Rust](https://rustup.rs/) with a working Windows linker, and uv or Python 3.12. In PowerShell run the following.
@@ -212,3 +221,5 @@ The desktop runs predate the drawing instructions. The longest conversation took
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the test and review process, [open an issue](https://github.com/dinogx99/SkyRush/issues) for bugs or read the [changelog](CHANGELOG.md) for release notes.
 
 SkyRush builds on [Freefall](https://github.com/walidboulanouar/freefall). Distributed under the [MIT License](LICENSE) with credit to the Freefall and SkyRush contributors.
+
+<img src="clients/windows/assets/logo.png" width="72" alt="SkyRush logo">
