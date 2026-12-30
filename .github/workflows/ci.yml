@@ -66,4 +66,5 @@ jobs:
       - name: Compile all targets
         run: cargo build --locked --bins
       - name: Test with simulated inputs
-        run: cargo test --locked --offline --lib -- --skip vault:: --skip hand::files:: --skip the_real_sound --skip from_this_computer_to_a_company_and_back
+        run: |
+          cargo test --locked --offline --lib -- --skip vault:: --skip hand::files:: --skip the_real_sound --skip from_this_computer_to_a_company_and_back
