@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Moving</title>
+<style>body{font:16px system-ui;margin:30px}button{padding:8px 18px}#a{position:absolute;top:200px;left:40px}</style>
+<div id="gap"></div><label>Name <input id="name" value="old text"></label> <label>Password <input type="password" value="secret1"></label>
+<label>Notes <textarea id="notes" rows="4">first line</textarea></label>
+<p><button id="late" disabled>Late</button> <button id="nothing">Nothing</button> <button id="jump">Jump</button> <span style="position:relative"><button id="under">Under</button><span id="veil" style="position:absolute;inset:-6px;background:#cde">veil</span></span></p>
+<div id="a"><button id="run">Runner</button></div>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));
+for(const b of document.querySelectorAll('button'))b.addEventListener('click',()=>{if(b.id!='nothing')b.textContent+=' ✓';log(b.id)});
+setTimeout(()=>late.disabled=false,1500);
+let x=40,v=3;const iv=setInterval(()=>{x+=v;if(x>560){clearInterval(iv)}a.style.left=x+'px'},16);
+let up=0;setInterval(()=>{up^=1;gap.style.height=up?'70px':'0'},2600);
+name_=document.getElementById('name');name_.oninput=()=>log('name '+name_.value);notes.oninput=()=>log('notes '+notes.value);
+</script></html>

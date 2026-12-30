@@ -1,5 +1,12 @@
-# Contributing
+# Contributing to SkyRush 2
 
+Work in [skyrush2](skyrush2). Start with the [Windows build](README.md#build-on-windows) and run the [isolated library checks](README.md#tests-and-build-checks). Prefer a small failing example using the simulated window and scripted responses in [conductor tests](skyrush2/src/conductor/tests.rs). Include the Windows version, toolchain and test result in your pull request.
+
+For changes to target selection or input, cover an unexpected window change and a refused action. For configuration changes, check the default and a missing value. Keep real screens, utterances, diaries, keys, compiled programs and model files out of patches. See [manual test limitations](skyrush2/PLAN.md) and the [security policy](SECURITY.md).
+
+## Legacy SkyRush 1
+
+The instructions below apply only to the original Python and Rust client.
 Thanks for helping. SkyRush sees a screen and acts on it, so changes are read with care.
 
 ## Set up

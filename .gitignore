@@ -14,3 +14,27 @@ target/
 .pytest_cache/
 .ruff_cache/
 /SkyRush.exe
+
+# SkyRush 2 local runtime, model stores and trial data
+/models/
+/skyrush2/models/
+.skyrush2/
+.skyrush-app/
+*.gguf
+*.onnx
+*.safetensors
+*.exe
+*.dll
+*.db
+*.sqlite3
+*.sqlite-*
+*.wav
+*.bgra
+*.dmp
+/skyrush2/pages/voice/
+/skyrush2/pages/heard.txt
+settings.json
+settings.new
+diary.txt
+/skyrush2/allowed
+/SkyRush*.zip

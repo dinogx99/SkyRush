@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Shoe corner</title>
+<style>body{font:15px system-ui;margin:20px}ul{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0}li{border:1px solid #ccc;border-radius:10px;padding:14px}</style>
+<h1>Shoe corner</h1><p>Basket: <span id="n">0 things</span> <button onclick="log('checkout')">Buy now</button></p><ul id="l"></ul><h2>My list</h2><input id="i" aria-label="New entry"> <button id="a">Add</button><ul id="k" style="display:block"></ul>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));let n=0;
+[['Red runner',79],['Blue walker',35],['Red canvas shoe',42],['Black boot',120],['Red dance shoe',65],['White sneaker',39]].forEach(([t,p])=>{const e=document.createElement('li');e.innerHTML='<h3></h3><p></p><button></button>';e.children[0].textContent=t;e.children[1].textContent='$'+p;e.children[2].textContent='Add to basket';e.children[2].setAttribute('aria-label','Add '+t+' to the basket');e.children[2].onclick=()=>{log('basket '+t);document.getElementById('n').textContent=++n+' things'};l.append(e)});
+const add=()=>{const t=i.value.trim();if(!t)return;log('entry '+t);const e=document.createElement('li');const c=document.createElement('input');c.type='checkbox';c.setAttribute('aria-label',t);c.onchange=()=>log((c.checked?'tick ':'untick ')+t);e.append(c,' '+t);k.append(e);i.value=''};a.onclick=add;i.onkeydown=e=>{if(e.key=='Enter')add()};
+</script></html>

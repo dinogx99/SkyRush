@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Local model</title>
+  <desc id="desc">Local model in SkyRush 2</desc>
+  <g font-family="Segoe UI Variable Display, Segoe UI, Arial, sans-serif" fill="white">
+    <circle cx="32.00" cy="32.00" r="31.00" fill="#090D1D" opacity="1.00"/>
+    <rect x="18" y="18" width="28" height="28" rx="6" fill="none" stroke="#6BFFCC" stroke-width="3"/>
+    <path d="M26 12v6m12 -6v6M26 46v6m12 -6v6M12 26h6m-6 12h6M46 26h6m-6 12h6" fill="none" stroke="#6BFFCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="26" y="26" width="12" height="12" rx="3" fill="#6BFFCC" />
+
+  </g>
+</svg>

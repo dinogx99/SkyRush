@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Paper - draw</title>
+<style>body{font:15px system-ui;margin:0;background:#ddd}nav{padding:12px;background:#fff}canvas{background:#fff;display:block;margin:20px auto;touch-action:none}</style>
+<nav><button>Black</button> <button>Red</button> <button>Green</button> <button>Blue</button> <button>Yellow</button> <button>Clear all</button></nav><canvas id="c" width="1080" height="640" aria-label="Sheet"></canvas>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));const g=c.getContext('2d');g.lineWidth=4;g.lineCap='round';let p=0;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.textContent=='Clear all'){g.clearRect(0,0,2000,2000);log('clear')}else{g.strokeStyle=b.textContent.toLowerCase();log('color '+b.textContent)}});
+c.onpointerdown=e=>{p=[e.offsetX,e.offsetY,e.offsetX,e.offsetY,0];g.beginPath();g.moveTo(e.offsetX,e.offsetY)};
+c.onpointermove=e=>{if(!p)return;const x=e.offsetX,y=e.offsetY;g.lineTo(x,y);g.stroke();p=[Math.min(p[0],x),Math.min(p[1],y),Math.max(p[2],x),Math.max(p[3],y),p[4]+1]};
+onpointerup=()=>{if(p&&p[4]>1)log('stroke '+p.map(Math.round).join(' '));p=0};
+</script></html>

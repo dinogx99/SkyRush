@@ -47,3 +47,23 @@ jobs:
           cargo fmt --check --manifest-path clients/Cargo.toml
           cargo clippy --locked --manifest-path clients/Cargo.toml --workspace --all-targets -- -D warnings
           cargo test --locked --manifest-path clients/Cargo.toml
+
+  skyrush2:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: skyrush2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Windows GNU Rust
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          rustup override set stable-x86_64-pc-windows-gnu
+          "C:\mingw64\bin" >> $env:GITHUB_PATH
+      - name: Compile all targets
+        run: cargo build --locked --bins
+      - name: Test with simulated inputs
+        run: cargo test --locked --offline --lib -- --skip vault:: --skip hand::files:: --skip the_real_sound --skip from_this_computer_to_a_company_and_back

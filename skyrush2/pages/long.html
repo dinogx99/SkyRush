@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Long read</title>
+<style>body{font:17px/1.6 system-ui;margin:0 auto;width:760px}</style>
+<h1>A long read about gardens</h1><div id="t"></div>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));
+for(let i=1;i<=160;i++){const p=document.createElement('p');p.textContent=`Paragraph ${i}. In the ${i}th week the garden asks for water, shade and patience, and gives back a little more than it took.`;t.append(p)}
+let last=0;addEventListener('scroll',()=>{if(Math.abs(scrollY-last)>40){last=scrollY;log('y '+Math.round(scrollY))}});
+</script></html>

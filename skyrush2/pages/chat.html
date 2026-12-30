@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Claude</title>
+<style>body{font:15px system-ui;margin:0;display:flex;height:100vh;background:#faf9f5}aside{width:240px;padding:14px;background:#f0eee6}aside a,aside button{display:block;margin:9px 0}
+main{flex:1;display:flex;flex-direction:column;max-width:760px;margin:auto;height:100vh}#talk{flex:1;overflow:auto;padding:20px}#box{border:1px solid #ccc;border-radius:16px;padding:14px;margin:14px;background:#fff}
+#in{min-height:44px;outline:0;white-space:pre-wrap}.me{background:#e9e6dc;border-radius:12px;padding:10px;margin:12px 0 12px 80px}</style>
+<aside><button onclick="log('new');talk.innerHTML=''">New chat</button><a href="#chats">Chats</a><a href="#projects">Projects</a><p>Recents</p><a href="#1">Garden plan</a><a href="#2">Trip to Lisbon</a><button onclick="log('signout')">Log out</button></aside>
+<main><div id="talk"><h1>Good evening</h1></div><div id="box"><div id="in" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Write your prompt to Claude"></div>
+<button aria-label="Add files" onclick="log('files')">+</button> <button aria-label="Send message" id="send" disabled>↑</button></div></main>
+<section id="panel" hidden style="width:300px;padding:20px;background:#fff"><h2>Version 1</h2><p>This is the finished text.</p><button>Close panel</button></section>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));const box=document.getElementById('in');let busy=0;
+box.oninput=()=>{if(!busy)send.disabled=!box.innerText.trim()};
+const go=()=>{const t=box.innerText.trim();if(!t||busy)return;log('sent '+t);busy=1;box.textContent='';const m=document.createElement('div');m.className='me';m.textContent=t;talk.append(m);
+ const a=document.createElement('p');talk.append(a);send.disabled=false;send.setAttribute('aria-label','Stop response');send.textContent='■';let i=0;
+ const words='Here is what you asked for. I thought about the parts it needs and wrote them one after another so that you can try it at once.'.split(' ');
+ const iv=setInterval(()=>{a.textContent+=words[i++%words.length]+' ';talk.scrollTop=1e6;if(i>60){clearInterval(iv);end(t)}},100)};
+const end=t=>{busy=0;send.setAttribute('aria-label','Send message');send.textContent='↑';send.disabled=true;const b=document.createElement('button');b.textContent='Copy';b.onclick=()=>log('copy');talk.append(b);
+ const o=document.createElement('button');o.textContent='Open the result: Version 1';o.onclick=()=>{log('open');panel.hidden=false};talk.append(o);log('finished')};
+send.onclick=()=>{if(busy){log('stopped');return}go()};
+box.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();go()}};
+</script></html>

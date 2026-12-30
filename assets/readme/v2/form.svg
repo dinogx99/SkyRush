@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308" role="img" aria-labelledby="title desc">
+  <title id="title">Fill it in</title>
+  <desc id="desc">The simulated test types Omar into To, presses Next and then Finish, and verifies All set.</desc>
+  <g font-family="Segoe UI Variable Display, Segoe UI, Arial, sans-serif" fill="white">
+    <rect x="0" y="0" width="1200" height="308" rx="28" fill="#090D1D" />
+    <text x="52" y="60" font-size="36" fill="white" font-weight="600" text-anchor="start">“Fill it in”</text>
+    <text x="1148" y="57" font-size="27" fill="#ADBEDD" font-weight="400" text-anchor="end">Simulated form</text>
+    <rect x="52" y="96" width="232" height="157" rx="26" fill="#16213B" />
+    <text x="168" y="146" font-size="29" fill="#D8E4F9" font-weight="400" text-anchor="middle">Type</text>
+    <text x="168" y="210" font-size="41" fill="#6BFFCC" font-weight="600" text-anchor="middle">Omar</text>
+    <g id="action-0">
+    <rect x="54" y="98" width="228" height="153" rx="25" fill="none" stroke="#6BFFCC" stroke-width="4"/>
+    <rect x="138" y="247" width="60" height="7" rx="3" fill="#6BFFCC" />
+    </g>
+    <rect x="340" y="96" width="232" height="157" rx="26" fill="#16213B" />
+    <text x="456" y="146" font-size="29" fill="#D8E4F9" font-weight="400" text-anchor="middle">Press</text>
+    <text x="456" y="210" font-size="41" fill="#54B5FF" font-weight="600" text-anchor="middle">Next</text>
+    <g id="action-1">
+    <rect x="342" y="98" width="228" height="153" rx="25" fill="none" stroke="#54B5FF" stroke-width="4"/>
+    <rect x="426" y="247" width="60" height="7" rx="3" fill="#54B5FF" />
+    <path d="M296 176h29m-11 -11 11 11-11 11" fill="none" stroke="#54B5FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="628" y="96" width="232" height="157" rx="26" fill="#16213B" />
+    <text x="744" y="146" font-size="29" fill="#D8E4F9" font-weight="400" text-anchor="middle">Press</text>
+    <text x="744" y="210" font-size="41" fill="#C0A6FF" font-weight="600" text-anchor="middle">Finish</text>
+    <g id="action-2">
+    <rect x="630" y="98" width="228" height="153" rx="25" fill="none" stroke="#C0A6FF" stroke-width="4"/>
+    <rect x="714" y="247" width="60" height="7" rx="3" fill="#C0A6FF" />
+    <path d="M584 176h29m-11 -11 11 11-11 11" fill="none" stroke="#C0A6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="916" y="96" width="232" height="157" rx="26" fill="#16213B" />
+    <text x="1032" y="146" font-size="29" fill="#D8E4F9" font-weight="400" text-anchor="middle">Verify</text>
+    <text x="1032" y="210" font-size="41" fill="#6BFFCC" font-weight="600" text-anchor="middle">All set</text>
+    <g id="action-3">
+    <rect x="918" y="98" width="228" height="153" rx="25" fill="none" stroke="#6BFFCC" stroke-width="4"/>
+    <rect x="1002" y="247" width="60" height="7" rx="3" fill="#6BFFCC" />
+    <path d="M872 176h29m-11 -11 11 11-11 11" fill="none" stroke="#6BFFCC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+  </g>
+</svg>

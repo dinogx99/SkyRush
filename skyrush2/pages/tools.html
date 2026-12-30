@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Workbench</title>
+<style>body{font:16px system-ui;margin:30px;max-width:900px}#board{display:flex;gap:30px;margin:20px 0}.box{width:230px;min-height:150px;border:2px solid #bbb;border-radius:10px;padding:10px;user-select:none}.card{display:block;width:180px;padding:10px;margin:6px 0;border:1px solid #888;border-radius:8px;background:#fff;touch-action:none}#menu{position:fixed;display:none;background:#fff;border:1px solid #777}#menu button{display:block;width:170px;padding:8px}</style>
+<h1>Workbench</h1>
+<div id="board"><div class="box" role="group" aria-label="To do"><h3>To do</h3><button class="card">Paint the door</button><button class="card">Water the plants</button></div><div class="box" role="group" aria-label="Finished"><h3 role="button" tabindex="0" id="fin">Finished</h3></div></div>
+<label>Brightness <input type="range" id="bright" min="0" max="100" value="20"></label>
+<p id="text">The old mill stands by the river. Every morning the baker opens the wooden door. In the evening the lamps are lit along the quiet road.</p>
+<p><button id="album">Summer album</button> <button id="help">Help me</button></p>
+<div id="menu"><button id="dup">Duplicate album</button><button id="inf">Album details</button></div>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));
+let held=null;
+for(const c of document.querySelectorAll('.card')){c.onpointerdown=e=>{held=c;c.setPointerCapture(e.pointerId)};c.onpointerup=e=>{if(!held)return;held=null;const b=[...document.querySelectorAll('.box')].find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});if(b&&b!==c.parentNode){b.append(c);log('moved '+c.textContent+' to '+b.getAttribute('aria-label'))}}}
+bright.oninput=()=>log('bright '+bright.value);
+album.ondblclick=()=>log('double');
+album.oncontextmenu=e=>{e.preventDefault();log('menu');menu.style.display='block';menu.style.left=e.clientX+'px';menu.style.top=e.clientY+'px'};
+dup.onclick=()=>{log('duplicated');menu.style.display='none'};
+document.onselectionchange=()=>{const s=String(getSelection());if(s)log('chosen '+s)};
+document.oncopy=e=>log('copied '+String(getSelection()));
+</script></html>

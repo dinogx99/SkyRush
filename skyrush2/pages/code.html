@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Workbench - JavaScript</title>
+<style>body{font:15px system-ui;margin:20px}textarea{width:900px;height:360px;font:14px monospace}pre{background:#111;color:#8f8;padding:12px;width:876px;min-height:80px}</style>
+<h1>JavaScript workbench</h1><p>Write a program and run it. console.log writes into the output.</p><textarea id="t" aria-label="Program (JavaScript)" spellcheck="false"></textarea><p><button id="run">Run</button> <button id="wipe">Clear output</button></p><pre id="out" role="log" aria-label="Output"></pre>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));
+run.onclick=()=>{const all=[];const say=(...a)=>all.push(a.join(' '));try{new Function('console','alert',t.value)({log:say,error:say},say)}catch(e){all.push('Error: '+e.message)}out.textContent=all.join('\n')||'(no output)';log('out '+all.join('|'))};
+wipe.onclick=()=>out.textContent='';
+</script></html>

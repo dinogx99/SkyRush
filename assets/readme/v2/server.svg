@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Remote endpoint</title>
+  <desc id="desc">Remote endpoint in SkyRush 2</desc>
+  <g font-family="Segoe UI Variable Display, Segoe UI, Arial, sans-serif" fill="white">
+    <circle cx="32.00" cy="32.00" r="31.00" fill="#090D1D" opacity="1.00"/>
+    <path d="M20 44a9 9 0 0 1 -2 -18a14 14 0 0 1 27 1a9 9 0 0 1 -1 17H20Z" fill="none" stroke="#54B5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25 34h14m-5 -5 5 5 -5 5" fill="none" stroke="#54B5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  </g>
+</svg>

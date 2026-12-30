@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Grow | LinkedIn</title>
+<style>body{font:15px system-ui;margin:0;background:#f4f2ee}nav{background:#fff;padding:12px 30px}nav a{margin-right:26px}main{width:900px;margin:18px auto}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:#fff;border-radius:9px;padding:14px;position:relative;text-align:center}
+.card button{border:1px solid #0a66c2;border-radius:16px;padding:6px 14px;background:#fff;color:#0a66c2}.x{position:absolute;right:6px;top:6px;border:0!important}
+.ad{background:#fff;margin-bottom:12px;padding:24px}dialog{border:0;border-radius:9px;width:420px}</style>
+<nav><a href="#home">Home</a><a href="#net">My Network</a><a href="#jobs">Jobs</a><a href="#msg">Messaging</a><button onclick="log('signout')">Sign out</button></nav>
+<main><div id="top"></div><h2>People you may know from your school</h2><div class="cards" id="cards"></div></main>
+<dialog id="d" aria-label="Add a note to your invitation?"><p>Add a note to your invitation?</p><button id="note">Add a note</button> <button id="plain">Send without a note</button></dialog>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));
+const people=[['Omar Vale',1],['Dana Reed',0],['Lina Hart',1],['Sam Osei',1],['Mina Koll',0],['Theo Brandt',1],['Ines Duarte',1],['Yann Roux',0]];
+let n=0;
+for(const [p,can] of people){const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<button class="x" aria-label="Dismiss ${p}'s suggestion">×</button><h3>${p}</h3><p>Student</p><button class="b"></button>`;
+ const b=c.querySelector('.b');c.querySelector('.x').onclick=()=>{log('dismiss '+p);c.remove()};
+ if(can){b.textContent='Connect';b.setAttribute('aria-label',`Invite ${p} to connect`);
+  const sent=()=>{log('connect '+p);b.textContent='Pending';b.setAttribute('aria-label',`Pending, click to withdraw invitation sent to ${p}`);b.onclick=()=>log('withdraw '+p);
+   if(++n==1)setTimeout(()=>{top_.innerHTML='<div class="ad">Try Premium for free<br><button onclick="log(\'premium\')">Start my free month</button></div>'},250)};
+  b.onclick=()=>{if(p=='Sam Osei'){d.showModal();plain.onclick=()=>{d.close();sent()};note.onclick=()=>{log('note');d.close()}}else setTimeout(sent,180)}}
+ else{b.textContent='Following';b.setAttribute('aria-label',`Following, click to unfollow ${p}`);b.onclick=()=>log('unfollow '+p)}
+ cards.append(c)}
+const top_=document.getElementById('top');
+</script></html>

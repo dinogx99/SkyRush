@@ -1,225 +1,265 @@
-# <img src="assets/readme/icon.svg" width="36" alt="SkyRush icon"> SkyRush
+# SkyRush 2 · Windows voice assistant
 
-Control a Windows 11 desktop by voice in English or Arabic. Familiar commands run through built-in rules. Screen-guided tasks can use a local model or a provider you choose.
+<img src="assets/readme/v2/hero.svg" width="100%" alt="SkyRush 2 for Windows, with the aurora logo and the assistant’s own pointer">
 
-<img src="assets/readme/hero.svg" width="100%" alt="A voice command opens Notepad and types hello on Windows 11.">
+SkyRush 2 is a **Windows desktop automation agent written in Rust**. Ask a question about the window in front of you, point out a button or describe a task. SkyRush reads Windows UI Automation controls, can inspect a window image and checks what changed as it works. Give it instructions by voice or type them with **Ctrl+Shift+Space**.
 
-<p align="center">
-  <a href="https://github.com/dinogx99/SkyRush/releases/download/v1.0.0/SkyRush-1.0.0-windows-x64.zip"><img alt="Download SkyRush 1.0.0 for Windows x64" src="https://img.shields.io/badge/Download_Windows_x64-v1.0.0-087e70?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-314364?style=for-the-badge"></a>
-</p>
-<p align="center"><a href="#install">Install</a> · <a href="#first-commands">First commands</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy-and-control">Privacy</a> · <a href="#build-from-source">Build</a> · <a href="#troubleshooting">Help</a></p>
+<p align="center"><a href="#build-on-windows">Build</a> · <a href="#choose-a-model">Models</a> · <a href="#first-run">First run</a> · <a href="#example-commands">Commands</a> · <a href="#how-the-engine-works">Engine</a> · <a href="#permissions-and-privacy">Privacy</a> · <a href="#troubleshooting">Help</a></p>
 
 > [!IMPORTANT]
-> SkyRush can read your screen and operate your mouse and keyboard. **Press Esc twice**, click the square stop button or say **“Stop”** to interrupt a task. For a first test, use a blank document and enable **Ask me before sending, deleting or closing** in Settings.
+> **V2 is available from [source](skyrush2).** The existing [Windows release](https://github.com/dinogx99/SkyRush/releases/tag/v1.0.0) and `Start SkyRush.cmd` belong to V1. V2 can send real clicks and keystrokes. **Press Esc during a task to stop it.** A remote model can receive screen content. Start with a non-sensitive window.
 
-## Try a first request
+<img src="assets/readme/v2/form.gif" width="100%" alt="Simulated form test. SkyRush types Omar, presses Next, finds Finish and verifies the result.">
 
-| Say | What happens |
+In this [Rust test](skyrush2/src/conductor/tests.rs), the form changes while SkyRush fills it in. Pressing **Next** replaces it with **Finish**. SkyRush finds the new button, presses it and requests another look before accepting “All set”. The animation illustrates a scripted test with a simulated window and model. [View the static SVG](assets/readme/v2/form.svg).
+
+## What changed from V1
+
+| Area | SkyRush 2 |
 | --- | --- |
-| “Open Notepad and type hello” | SkyRush opens the app and writes the word |
-| “Circle the cheapest one” | The assistant needs to see the options before drawing |
-| “Clear the drawing” | The overlay disappears |
+| Runtime | One Rust application replaces the [V1 Rust client](clients/windows) and [Python service](src/skyrush). Local inference still uses external `llama-server` processes. |
+| Interaction | Type with **Ctrl+Shift+Space**, wake by saying **Sky** or **سكاي**, and interrupt an active task with one **Esc**. V1 used Ctrl+Alt+K and double Esc. |
+| Screen control | A background reader updates a structured view of the working window. A separate pointer can target that window while another is in front, where the application supports it. |
+| Speech and reasoning | Local speech uses Cohere Transcribe Nano. Local reasoning reads Qwen3-VL files from Ollama’s model store. You can also configure a provider or your own server. |
+| Preferences | V2 uses its own `.skyrush2` folder. Configure it separately and quit V1 before launching V2. |
 
-## Install
+For the older build, see the [V1 setup and command guide](https://github.com/dinogx99/SkyRush/blob/c15b0f6c5e351b840654e9f0c0f6737b0d8dfdaa/README.md). Its setup scripts, Python environment and benchmark results apply to that version.
 
-1. On **Windows 11 x64**, install [uv](https://docs.astral.sh/uv/) or Python **3.12** with the Windows `py` launcher. With uv, setup can fetch the required Python version. If you only have Python 3.13, see [Troubleshooting](#troubleshooting).
-2. **[Download the Windows ZIP](https://github.com/dinogx99/SkyRush/releases/download/v1.0.0/SkyRush-1.0.0-windows-x64.zip)** from [Releases](https://github.com/dinogx99/SkyRush/releases/tag/v1.0.0). Choose **Extract All** into a writable folder you intend to keep. The GitHub source archives omit the compiled app.
-3. Double-click **`Start SkyRush.cmd`** inside the extracted folder. The first launch needs internet access to install Python packages into `.venv` and offers two speech downloads from Hugging Face. You can skip both for typed requests.
-4. Right-click the floating bar to open Settings. Pick your language under **I speak**, then choose how to handle tasks that need a model.
+## Build on Windows
 
-| For local speech | Download | Install later from PowerShell |
-|---|---:|---|
-| English and 24 other languages | ~639 MB | `.\.venv\Scripts\skyrush.exe speech-model install parakeet:v3` |
-| Arabic and broader multilingual coverage | ~1 GB | `.\.venv\Scripts\skyrush.exe speech-model install whisper:turbo` |
+Use Windows 11 x64, Git, a current stable [Rust toolchain](https://rustup.rs/) with Cargo and a 64-bit MinGW-w64 toolchain on your `PATH`. The [Rust workspace](skyrush2/Cargo.toml) uses edition 2024. The GNU build below uses GCC, and [build.rs](skyrush2/build.rs) uses `windres` to embed the app icon and version resources.
 
-**للاستخدام بالعربية**، اختر النموذج الثاني `whisper:turbo` ثم اختر العربية من إعدادات اللغة. جرّب قول «ارسم قلب». لإيقاف المهمة اضغط على مفتاح Esc مرتين.
-
-### Choose a model
-
-| Mode | Setup | What to expect |
-|---|---|---|
-| Built-in commands | Type with **Ctrl+Alt+K** or install local speech | Open apps, adjust volume and run familiar commands without a language model. |
-| This computer | Install [Ollama](https://ollama.com) and run `ollama pull qwen3-vl:8b-instruct` (~6 GB) | Local screen reasoning without an API key. An NVIDIA GPU with 8 GB VRAM is recommended. The first request may take longer while the model loads. |
-| Hosted | Choose a provider and model in Settings, then enter your key | No dedicated GPU required. Choose a vision-capable model for screen tasks. Provider fees and data policies apply. |
-
-<details>
-<summary>Verify the download with SHA-256</summary>
-
-Download the [checksum file](https://github.com/dinogx99/SkyRush/releases/download/v1.0.0/SkyRush-1.0.0-windows-x64.zip.sha256) alongside the ZIP. Run this in their folder before extracting.
-
-```powershell
-$zip = "SkyRush-1.0.0-windows-x64.zip"
-$expected = (Get-Content "$zip.sha256" -Raw).Split(" ")[0]
-(Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
-```
-
-Expect `True`. If it returns `False`, discard the download. The executable is unsigned, so Windows may show a warning. The checksum compares your download with the published file.
-
-</details>
-
-## First commands
-
-| Try saying or typing | What happens |
-|---|---|
-| “Open Notepad and type hello” | Two ordered steps open the editor and type into it. |
-| “What is 15 percent of 240?” | The built-in calculator returns 36. |
-| “How is my computer?” | A local report summarizes storage, memory, battery, crashes, protection and updates. |
-| “Draw a red circle” | A temporary stroke appears over the desktop. |
-| “Show me where the close button is” | The model uses the current screen to point out the target. |
-| “Find a laptop for university under €600” | Web lookup compares public pages and can open the chosen result. Verify the price on the seller’s page. |
-| “I want to search for a job” | SkyRush can ask for the role or location. Answer in the next turn to narrow the search. |
-
-**Using the bar.** Drag it to reposition it. Click to toggle the microphone. Hover for the gear or right-click for settings. Turn off **Listen as soon as it starts** before a meeting. The agent tries to ignore conversation, but nearby speech can still trigger it. Its own pointer shows where it is working. When you use your mouse or keyboard, it waits for a pause.
-
-**Preview actions.** After setup, quit the running instance and start `.\SkyRush.exe --practice` from PowerShell in the app folder. This shows steps without clicking or typing. Practice mode still allows observation of the screen.
-
-![Animated diagram of the request Draw a red heart on the screen, its parsed figure command and the resulting stroke](clients/windows/assets/command-trace.gif)
-
-*Illustrated command trace, using the [actual heart curve](clients/windows/src/overlay/figures.rs). The drawing sits above your apps. Say “Clear the drawing” to remove it.*
-
-## Privacy and control
-
-Granting desktop access gives the agent broad control. The [safety gate](src/skyrush/safety/gate.py) combines explicit rules, target labels and a risk assessment. A low score cannot clear a hard denial. Payments and disabling Windows protection require confirmation. Enable extra prompts for sending, deleting and closing. Review recipients and content before allowing an email to go out.
-
-| Feature | What leaves the computer |
-|---|---|
-| Local speech and local reasoning | Audio and screen processing stay on the computer. Initial package and model downloads need network access. |
-| Web lookup | Search terms go to DuckDuckGo. Public pages receive requests without browser cookies. Set `web_lookup = false` to disable direct lookup. Actions in your browser still use its normal network connection. |
-| Hosted reasoning | Requests and screen content may go to the selected provider during a task. SkyRush asks before first use. |
-| Hosted transcription | Audio goes to a supported provider when **It also turns my voice into text** is enabled. |
-
-API keys are stored in Windows Credential Manager. Password masking depends on Windows identifying the field. Close sensitive windows before screen-based tasks. See the [security policy](SECURITY.md) for limitations and private reporting.
-
-<details>
-<summary>Hosted providers and settings</summary>
-
-The picker includes OpenAI, Google, Anthropic, DeepSeek, GLM, Qwen, Kimi, MiniMax, Grok, Mistral and OpenRouter. Model capabilities vary. **Think longer** can increase latency and cost. **Start with Windows** launches the bar when you sign in.
-
-</details>
-
-## How it works
-
-The Rust client owns the Windows interface, microphone, screen capture and input. It starts a Python process that interprets requests. They communicate over an authenticated WebSocket on the same computer.
-
-```mermaid
-flowchart TD
-    A[Microphone] --> B[Detect speech and transcribe]
-    B --> C{Interpret request}
-    T[Typed request] --> C
-    C -->|Known phrase| D[Built-in commands]
-    C -->|Needs context| E[Planner]
-    E -->|Needs details| F[Ask a question]
-    F -->|Reply| C
-    E -->|Research| G[Read public pages in parallel]
-    G --> E
-    D --> H{Safety gate}
-    E -->|Proposed action| H
-    H -->|Allow| I[Windows client]
-    H -->|Confirm| J{User agrees?}
-    J -->|Yes| I
-    J -->|No| K[Skip action]
-    H -->|Deny| K
-    I -->|Updated screen if needed| E
-    E --> L[Answer or finish]
-```
-
-### One sentence, two commands
-
-The [quick planner](src/skyrush/quick.py) splits compound requests into steps. Here is the command sequence for “Open Notepad and type hello”.
-
-```text
-open "notepad"
-type "hello"
-```
-
-Each step goes through the safety gate. For “Open Chrome and book a flight”, the same rules can handle the first part and pass the unresolved part to the planner. The planner can then ask for missing details such as dates and destination.
-
-### Algorithms behind the bar
-
-- **Finding the end of speech.** The [voice activity detector](src/skyrush/audio/vad.py) tracks energy against an adaptive background level. It waits through brief pauses. A steady sound well below the speech peak, such as a fan, can also end the utterance. [Local transcription](src/skyrush/audio/local_speech.py) runs on the CPU with ONNX Runtime.
-- **Planning from the screen.** The [planner loop](src/skyrush/brain/loop.py) combines the newest frame with previous actions. As the model streams a reply, a [line parser](src/skyrush/commands.py) queues complete commands. A single dispatcher checks and executes them in order. After the screen responds, the next turn uses a fresh observation.
-- **Choosing a web result.** [Web lookup](src/skyrush/lookup.py) reads up to five candidate pages concurrently. The read phase has a 3.5-second budget and can finish early after 1.2 seconds if three pages have text. Those limits cover page reading only. The model compares excerpts and selects a result. If a site blocks automated reading, SkyRush can open it in your browser.
-- **Drawing a shape.** The [name matcher](src/skyrush/figures.py) turns the example above into `figure "heart" color=red`. The [Rust renderer](clients/windows/src/overlay/figures.rs) samples the curve at 81 points and reveals the stroke by distance traveled. For freehand paths it can interpolate between points with a Catmull–Rom spline.
-
-### A screen-guided turn
-
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant W as Windows overlay
-    participant P as Python planner
-    participant M as Vision model
-    participant S as Safety gate
-    U->>W: Circle the cheapest one
-    W->>P: Request and current screen
-    P->>M: Screen and task context
-    M-->>P: Proposed drawing command
-    P->>S: Check parsed command
-    alt Allowed
-        S-->>W: Approved action via dispatcher
-        W-->>U: Draw over the selected price
-    else Needs confirmation
-        S-->>U: Ask before proceeding
-    else Denied
-        S-->>P: Reject action
-    end
-```
-
-## Build from source
-
-Install Git, [Rust](https://rustup.rs/) with a working Windows linker, and uv or Python 3.12. In PowerShell run the following.
+Run in PowerShell. The first build needs access to the Rust toolchain and crate registry unless they are already cached.
 
 ```powershell
 git clone https://github.com/dinogx99/SkyRush.git
-cd SkyRush
-powershell -ExecutionPolicy Bypass -File scripts\windows\setup.ps1
-powershell -ExecutionPolicy Bypass -File scripts\windows\app.ps1 -Run
+cd SkyRush\skyrush2
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+rustup override set stable-x86_64-pc-windows-gnu
+Get-Command x86_64-w64-mingw32-gcc, windres
+cargo build --locked --release --bin SkyRush2
 ```
 
-Use the [speech and model instructions](#install) above for voice input and visual tasks. Rebuild after changing Rust code.
+This builds `.\target\release\SkyRush2.exe` with Cargo’s default target directory. Stay in `skyrush2` for the rest of the commands. **Choose one reasoning backend before trying a task.** Speech is optional. The [worker](skyrush2/src/app.rs) waits for the backend to initialize even when a particular shortcut can skip planning.
 
-| Where to look | Responsibility |
-|---|---|
-| [Windows client](clients/windows) | Floating bar, pointer, overlays, audio and Windows input |
-| [Client core](clients/core) · [Protocol](protocol) · [Rust bindings](clients/protocol) | Shared client behavior and message formats |
-| [Python agent](src/skyrush) · [Rust components](clients/brain) | Speech, commands, planning, providers and safety checks |
-| [Windows scripts](scripts/windows) | Setup, build, tests and packaging |
-| [Tests](tests) · [Benchmarks](tests/bench) | Offline checks and model evaluations |
+## Choose a model
+
+### <img src="assets/readme/v2/chip.svg" width="24" alt="GPU"> Local Qwen3-VL
+
+Use **This computer** for local reasoning. You need a compatible NVIDIA driver with NVML, enough free GPU memory, a CUDA-capable Windows build of [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and [Ollama](https://ollama.com/download/windows) to fetch the model.
+
+1. Extract the matching `llama-server.exe` and its companion DLLs together into `skyrush2\models\engine`. Keep the distribution’s directory structure. Use a build with multimodal support and the [launch options used here](skyrush2/src/mind/engine.rs).
+2. Pull one of the supported instruction models. The smaller option is a good first check.
 
 ```powershell
-.\.venv\Scripts\skyrush.exe --help
-.\.venv\Scripts\skyrush.exe doctor
-.\.venv\Scripts\skyrush.exe run --dry-run --text "scroll down"
-powershell -ExecutionPolicy Bypass -File scripts\windows\test.ps1
-cargo test --locked --manifest-path clients\Cargo.toml
+ollama pull qwen3-vl:4b-instruct
+Test-Path .\models\engine\llama-server.exe
 ```
 
-### What the benchmarks measure
+3. Expect `True`. For the larger model, use `ollama pull qwen3-vl:8b-instruct`. Leave **Model → The best that fits** selected to let the engine choose among installed files.
 
-The project recorded these results with `qwen3-vl:8b-instruct` on an RTX 5060 Laptop GPU with 8 GB VRAM.
+| Model | Minimum free memory checked | Context options in tokens |
+| --- | ---: | --- |
+| 4B | 4,400 MiB | 6,144 or 8,192 |
+| 8B | 7,100 MiB | 6,144 to 10,240 |
 
-| Test | Recorded outcome | Median time |
-|---|---|---|
-| [Simulated desktop](tests/bench/desk/desk.py) | 22/22 tasks in each of two runs | 8.5 s and 9.5 s per task |
-| [Conversation routing](tests/bench/desk/talk.py) | 40/40 decisions | 1.8 s per decision |
+The [selector](skyrush2/src/mind/engine.rs) uses these thresholds. Actual memory use depends on the runtime and other applications. SkyRush reads the manifest and size-checks both the model and vision projector blobs under `%USERPROFILE%\.ollama\models` or `OLLAMA_MODELS`. SkyRush starts its own loopback server. It does not call Ollama’s chat API.
 
-The desktop runs predate the drawing instructions. The longest conversation took 40–55 seconds and sometimes failed in earlier runs. Real applications vary. Hosted integrations were tested with simulated services. These figures are historical measurements, not a guarantee for your hardware or the current release.
+<details>
+<summary>Use a different engine or model directory</summary>
+
+Set these only if the directories differ from the defaults. Replace the examples with your own locations in the same PowerShell session you use to start SkyRush.
+
+```powershell
+$env:SKYRUSH_ENGINE = Join-Path $HOME 'tools\llama\llama-server.exe'
+$env:OLLAMA_MODELS = Join-Path $HOME 'models\ollama'
+```
+
+The engine override points to a file. The model override points to a directory containing `manifests` and `blobs`. Without a valid engine override the program looks for `models\engine\llama-server.exe` beside the executable and up its parent directories. Run from a trusted location.
+
+</details>
+
+### <img src="assets/readme/v2/server.svg" width="24" alt="Server"> Hosted provider or your own server
+
+For typed requests, this route can work without the local GPU setup or speech files. After granting access, right-click the tray icon beside the clock and choose **Settings → My mind → A company**.
+
+- **Hosted** — choose a company, select a model available to your account and enter the key in **Key**. **Check** contacts the endpoint. See the [provider list](skyrush2/src/settings.rs) for presets. Model names, access and costs depend on the provider.
+- **My own server** — set **Address** to an OpenAI-compatible base URL such as `http://127.0.0.1:1234/v1` and enter the served model name. Supply a key if required. The [HTTP client](skyrush2/src/mind/company.rs) allows plain HTTP only for `127.0.0.1` and `localhost`.
+
+Use a model that accepts images for visual questions. A successful model listing does not establish that streaming, images or structured instructions work. Review [what the endpoint can receive](#permissions-and-privacy).
+
+### <img src="assets/readme/v2/voice.svg" width="24" alt="Waveform"> Optional local speech recognition
+
+Voice input uses a separate CPU instance of `llama-server`, including when reasoning is hosted. Install the engine as above and obtain the matching Q8 pair from [Cohere Transcribe 2.0 Nano GGUF](https://huggingface.co/ggml-org/cohere-transcribe-2.0-nano-GGUF/tree/main). Review the upstream terms before downloading.
+
+Create the speech folder next to **the executable**.
+
+```powershell
+$voice = '.\target\release\models\cohere-transcribe-2.0-nano-q8'
+New-Item -ItemType Directory -Force -Path $voice
+```
+
+Rename the two downloads as shown below. The [speech loader](skyrush2/src/ear/hearing.rs) checks for both files in the same folder.
+
+- `cohere-transcribe-2.0-nano-Q8_0.gguf` → `model.gguf`
+- `mmproj-cohere-transcribe-2.0-nano-Q8_0.gguf` → `mmproj.gguf`
+
+The loader also checks `%USERPROFILE%\.skyrush-app\models\cohere-transcribe-2.0-nano-q8`. Allow microphone access for desktop apps in Windows, then choose **Microphone** and **You speak** in Settings. The default is English and Arabic. Recognition language, response language and command coverage are separate.
+
+## First run
+
+1. Quit the original SkyRush from its tray menu. Close sensitive windows. Open a scratch document with a short line like “Meeting at ten”.
+2. Start the V2 executable from PowerShell.
+
+```powershell
+.\target\release\SkyRush2.exe
+```
+
+3. Read the access prompt. **Not now** exits. **Allow** starts the workers and remembers your choice. If you chose a provider, configure it now in the tray settings. Without speech files you can still type.
+4. Bring the scratch document to the front. Press **Ctrl+Shift+Space**, type **What is on the screen?** and press **Enter**. Check the reply against the document. If the selected model is remote, this question can send an image.
+5. To try an action, ask **Open Calculator**. To interrupt active work, press **Esc** or say **Stop** when voice is available. Stopping cannot undo a completed action.
+
+<p align="center"><img src="assets/readme/v2/write.png" width="400" alt="SkyRush 2 typing capsule containing the question What is on the screen?"></p>
+
+The capsule and settings panel on this page come from the [V2 Direct2D renderer](skyrush2/src/face/paint.rs), drawn off-screen with example input and default preferences.
+
+### Settings and keyboard controls
+
+<p align="center"><img src="assets/readme/v2/settings.png" width="610" alt="SkyRush 2 settings showing local reasoning, English and Arabic speech, the Windows microphone, a 30-second wake period and the diary enabled"></p>
+
+- **Write to Sky** opens the same field as clicking the capsule or pressing **Ctrl+Shift+Space**. Enter submits and Esc cancels typing.
+- **Listen** in the tray menu toggles microphone listening. **Quit** exits. Hiding the capsule or saying “Go to sleep” leaves wake detection available when listening is enabled.
+- **After “Sky” I listen for** sets the follow-up period to 10, 30, 60 or 300 seconds. The default is 30 seconds. While awake, speak without repeating the name.
+- **I answer in** selects the reply language. **As I speak** follows your input. **Hide when there is nothing to do** controls the idle capsule.
+
+<details>
+<summary>Start with the diary disabled and the capsule visible</summary>
+
+With SkyRush closed, run this from `skyrush2`. It copies the [example preferences](skyrush2/settings.example.json) only if the file is absent. For an existing installation change those two switches in Settings.
+
+```powershell
+$dir = Join-Path $HOME '.skyrush2'
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$file = Join-Path $dir 'settings.json'
+if (!(Test-Path $file)) { Copy-Item .\settings.example.json $file }
+```
+
+The empty `company` selects local reasoning. The empty `local` selects automatic sizing. The sample contains no key and grants no permissions. See [settings.rs](skyrush2/src/settings.rs) for defaults.
+
+</details>
+
+## Example commands
+
+| Say or type | What to look for |
+| --- | --- |
+| “Sky, open Chrome” | Switch to an existing matching window or start the browser. |
+| “Scroll down” | Scroll the working window. Try “Do it again” to repeat. |
+| “What colour is the logo?” | Ask the selected model about the visible image. |
+| “Show me where the logo is” | Look for a pointer or highlight near the detected target. |
+| “Draw a house” | Try the drawing overlay outside a drawing app. “Clear the drawing” removes it. |
+| “Pause the video” | Pause a compatible media session. |
+| “سكاي، افتح المتصفح” | Wake SkyRush and ask to open the browser in Arabic. |
+| “توقف” | Request a stop during an active task. |
+
+A follow-up like “and make it blue” can modify a running task. A separate request can replace it. If SkyRush asks for confirmation, inspect the target and use **Yes** or **No**. For file tasks, try creating a folder in an empty test directory first. The [file handler](skyrush2/src/hand/files.rs) supports creating folders, copying, moving, renaming and recycling files.
+
+Results depend on accessible control labels, window focus, model behavior and the language used. The [command tests](skyrush2/src/reflex.rs) and [speech routing tests](skyrush2/src/ear/mod.rs) show which phrases the rules recognize.
+
+## How the engine works
+
+<img src="assets/readme/v2/engine.svg" width="100%" alt="SkyRush routes speech or typed input, uses window context, checks proposed actions and observes the result before continuing or replanning.">
+
+[app.rs](skyrush2/src/app.rs) coordinates input, interpretation and execution on separate threads. A window reader keeps a shared view of controls while a task is active. The [conductor](skyrush2/src/conductor.rs) combines the latest view, model output and any new instructions. Here is what happens to a request.
+
+### 1. Detect speech and decide who it is for
+
+The [voice detector](skyrush2/src/ear/voice.rs) processes 16 kHz audio in 30 ms frames. It estimates the room level and requires three consecutive loud frames above both the adaptive floor plus 12 dB and a fixed −45 dB cutoff. It retains a short lead-in so the first consonant survives. Short commands use a shorter silence threshold.
+
+[Speech routing](skyrush2/src/ear/mod.rs) can start transcription at a pause. The CPU speech model converts audio to text. Only then does the router check the wake name, a stop request or an answer to a pending question. Typed input bypasses audio processing. While working, an unfinished phrase can be held for the next breath.
+
+### 2. Choose a shortcut, a new task or a follow-up
+
+[Reflex rules](skyrush2/src/reflex.rs) recognize short requests. Some media or keyboard actions go directly to execution. For ambiguous input, [sense.rs](skyrush2/src/mind/sense.rs) combines the foreground title, other windows, ongoing work, recent context and any outstanding question. The result can be a new order, more instructions, a reply, a note for later, a stop or no action.
+
+The local backend uses two slots of **one Qwen3-VL model**. Slot 1 interprets incoming sentences while slot 0 streams plans. [Recent context](skyrush2/src/course.rs) helps resolve words like “that”. A hosted backend instead uses the configured [provider adapter](skyrush2/src/mind/company.rs).
+
+### 3. Build a plan from the current screen
+
+[UI Automation](skyrush2/src/eye/read.rs) supplies controls, roles, labels, bounds and state. The [world model](skyrush2/src/world.rs) tracks targets across changes. The [prompt builder](skyrush2/src/mind/page.rs) turns the window into a compact numbered list and selects tools relevant to the request. If space is tight, the conductor tries smaller lists.
+
+A question, visual wording, fewer than three actionable non-frame controls or an explicit retry can trigger a [window image](skyrush2/src/eye/picture.rs). For a target without a useful label, [visual grounding](skyrush2/src/mind/find.rs) proposes a region and asks for a closer check.
+
+The [plan parser and grammar](skyrush2/src/mind/plan.rs) describe actions such as `type`, `press` and `done`. By default the local server receives a grammar limiting numeric targets to the supplied marks. Hosted adapters put the grammar in the prompt. A syntactically valid step can still select the wrong control.
+
+### 4. Check the target, act and look again
+
+The conductor can begin acting on complete lines while the rest of the plan streams. It holds consequential steps when speech is still in progress. For a press, the [hand](skyrush2/src/hand/mod.rs) looks up the target again, checks what lies under the intended point and applies the relevant [guard rules](skyrush2/src/guard.rs).
+
+| Guard decision | Example |
+| --- | --- |
+| `Go` | The recognized action fits the request, or no blocking rule matches. |
+| `Ask` | A label such as “Pay now”, “Delete permanently” or “Don’t save” triggers confirmation. |
+| `No` | A close-tab action was never requested, or the key combination is blocked. |
+
+The [window-directed pointer](skyrush2/src/hand/own.rs) can post messages to a window. Some controls need UI Automation or [real input](skyrush2/src/hand/real.rs). A changed dialog, missing target or lack of visible progress can lead to another observation or a revised plan. The reasoning loop allows up to 18 iterations. The checks can catch a premature `done`, but a visible change alone cannot prove a task succeeded.
+
+<details>
+<summary>Follow the animated form example in the source</summary>
+
+The test `a_plan_is_carried_out_at_once_and_looked_at_once` starts with a field called **To** and a **Next** button. Its scripted model emits these action lines after an initial thought.
+
+```text
+type 1 "Omar"
+press 2
+press "Finish"
+done "so it says"
+```
+
+The simulated window renames **Next** to **Finish** and then **Finished**. The test asserts the field value, the order of the three interactions and the second model request for verification. The final scripted answer is “All set”. Read the [test fixture](skyrush2/src/conductor/tests.rs) alongside [the execution loop](skyrush2/src/conductor.rs). These lines belong to the internal protocol. Type natural language into the capsule.
+
+</details>
+
+## Permissions and privacy
+
+**The first-run card describes local use.** Selecting a company or remote server changes where data goes. Review the endpoint before using real documents. Even a local model can operate networked applications.
+
+- **Access** — V2 stores the first grant in `%USERPROFILE%\.skyrush2\allowed`. Quit the app and remove that file to restore the prompt. Sleep still permits local speech processing for wake detection. Disable **Listen** or quit to stop listening.
+- **Local inference** — audio goes to a local transcription process. Local reasoning uses a separate server on `127.0.0.1`. The [engine launcher](skyrush2/src/mind/engine.rs) supplies process-specific keys and uses Windows job objects to manage the children.
+- **External inference** — speech transcripts, typed requests, recent context, titles, control text and window images can go to the chosen endpoint. Provider terms and fees apply. [Windows Credential Manager](skyrush2/src/vault.rs) holds API keys.
+- **Local records** — `settings.json` stores preferences. The text diary `diary.txt` is **on by default** and can contain requests, steps and errors. Disable **Keep a diary on this computer** and remove old entries separately. A requested screenshot can write a JPEG to `Pictures\Screenshots`.
+- **Limits** — password handling depends on what Windows reports. Treat visible content as potentially exposed in images. The guard uses labels and phrases. It can miss consequences, and a requested send or close can proceed without another prompt. Stay present and verify the result.
+
+See [SECURITY.md](SECURITY.md) for private reporting and access controls.
+
+## Tests and build checks
+
+From `skyrush2`, after dependencies have been fetched, use this subset for a check without desktop automation, microphone capture or live model calls. It uses simulated controls, scripted answers and a loopback HTTP fixture.
+
+```powershell
+cargo test --locked --offline --lib -- `
+  --skip vault:: --skip hand::files:: --skip the_real_sound `
+  --skip from_this_computer_to_a_company_and_back
+cargo build --locked --offline --release --bins
+```
+
+The filters skip tests that use Windows credentials, modify files or query real audio devices. The second command compiles the app and both trial utilities without starting them. The [Windows CI job](.github/workflows/ci.yml) also checks the V2 workspace. Manual trials can control a desktop or contact a site. See [fixture requirements](skyrush2/PLAN.md) first.
 
 ## Troubleshooting
 
-| Symptom | Try this |
-|---|---|
-| Setup cannot find Python | Install uv, or run `powershell -ExecutionPolicy Bypass -File scripts\windows\setup.ps1 -ForUse -Python 3.13` if you have Python 3.13. Install your speech model manually afterward. |
-| Setup stopped halfway | Run `powershell -ExecutionPolicy Bypass -File scripts\windows\setup.ps1 -ForUse` again in the extracted folder. The launcher skips setup when a virtual environment already exists. |
-| Arabic speech is missing | Install `whisper:turbo`, choose Arabic under **I speak** and check Windows microphone permissions. |
-| Local reasoning is slow | Let the model load, close GPU-heavy apps or try `ollama pull qwen3-vl:4b-instruct`. Check the [local engine](src/skyrush/engine.py) for model selection. |
-| The bar opens but tasks fail | Run `.\.venv\Scripts\skyrush.exe doctor` from the app folder. Check the selected provider and use practice mode to inspect steps. |
+| Symptom | What to check |
+| --- | --- |
+| The linker fails or the app has no icon | Check GCC and `windres` on `PATH`. If MinGW splits a path at a space, use a toolchain directory without spaces. |
+| “The first SkyRush is still running” | Quit `SkyRush.exe` from the notification area, then launch `SkyRush2.exe`. |
+| “My mind did not start” | Check the engine file and DLLs, both model layers and free GPU memory. For hosted use, open Settings and check the company, key and exact model name. |
+| “No NVIDIA card was found” | The built-in local path requires NVML. Use a supported driver or configure a separate server or provider. |
+| “I cannot hear” | Check both renamed speech files, the CPU server and microphone permission. Restart after installing speech files. Use Ctrl+Shift+Space in the meantime. |
+| The capsule disappears | Click the tray icon, use the hotkey or disable idle hiding. Check **Listen** before trying the wake name. |
+| A control is missed | Bring the window forward, wait for it to settle and name the exact label. Custom-drawn or elevated windows may resist input. Stop if the pointer targets the wrong control. |
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the test and review process, [open an issue](https://github.com/dinogx99/SkyRush/issues) for bugs or read the [changelog](CHANGELOG.md) for release notes.
+For a reproducible bug, [open an issue](https://github.com/dinogx99/SkyRush/issues) with a small synthetic example and your toolchain. Leave out real diary entries, keys and private screens. See [Contributing](CONTRIBUTING.md) for the two workspaces.
 
-SkyRush builds on [Freefall](https://github.com/walidboulanouar/freefall). Distributed under the [MIT License](LICENSE) with credit to the Freefall and SkyRush contributors.
+SkyRush builds on the work of [Freefall](https://github.com/walidboulanouar/freefall). The [MIT license](LICENSE) credits Freefall and SkyRush contributors. External runtimes and model weights have their own terms.
 
-<img src="clients/windows/assets/logo.png" width="72" alt="SkyRush logo">
+<p align="center"><img src="assets/readme/v2/sky.svg" width="58" alt="SkyRush 2 aurora icon"></p>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-labelledby="title desc">
+  <title id="title">SkyRush 2 for Windows</title>
+  <desc id="desc">Voice and text controls in Rust. The SkyRush aurora and the app’s glass pointer.</desc>
+  <g font-family="Segoe UI Variable Display, Segoe UI, Arial, sans-serif" fill="white">
+    <defs>
+      <clipPath id="frame"><rect width="1200" height="344" rx="28"/></clipPath>
+      <linearGradient id="space"><stop stop-color="#090D1D"/><stop offset="1" stop-color="#1A2948"/></linearGradient>
+      <linearGradient id="rays"><stop stop-color="#54B5FF" stop-opacity="0"/><stop offset=".67" stop-color="#54B5FF" stop-opacity=".21"/><stop offset="1" stop-color="#6BFFCC" stop-opacity=".48"/></linearGradient>
+      <linearGradient id="glass" x2="1" y2="1"><stop stop-color="white"/><stop offset=".45" stop-color="#6BFFCC"/><stop offset="1" stop-color="#A176FF"/></linearGradient>
+      <radialGradient id="aura"><stop stop-color="#8B71FF" stop-opacity=".65"/><stop offset="1" stop-color="#8B71FF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="1200" height="344" rx="28" fill="url(#space)" />
+    <circle cx="950.00" cy="175.00" r="304.00" fill="url(#aura)" opacity="1.00"/>
+    <circle cx="903.13" cy="226.17" r="2.33" fill="white" opacity="0.33"/>
+    <circle cx="641.14" cy="128.92" r="1.55" fill="white" opacity="0.71"/>
+    <circle cx="1025.18" cy="206.90" r="2.12" fill="white" opacity="0.63"/>
+    <circle cx="717.10" cy="151.38" r="1.32" fill="white" opacity="0.77"/>
+    <circle cx="668.24" cy="281.67" r="1.15" fill="white" opacity="0.64"/>
+    <circle cx="825.40" cy="139.19" r="2.68" fill="white" opacity="0.26"/>
+    <circle cx="669.34" cy="314.77" r="2.02" fill="white" opacity="0.30"/>
+    <circle cx="1192.73" cy="325.67" r="1.23" fill="white" opacity="0.49"/>
+    <circle cx="711.31" cy="107.51" r="2.24" fill="white" opacity="0.34"/>
+    <circle cx="1028.71" cy="17.67" r="1.34" fill="white" opacity="0.71"/>
+    <circle cx="861.29" cy="144.08" r="2.19" fill="white" opacity="0.52"/>
+    <circle cx="852.29" cy="10.49" r="2.45" fill="white" opacity="0.80"/>
+    <circle cx="1186.61" cy="228.28" r="1.71" fill="white" opacity="0.46"/>
+    <circle cx="1024.91" cy="231.78" r="1.23" fill="white" opacity="0.38"/>
+    <circle cx="840.28" cy="175.90" r="2.62" fill="white" opacity="0.54"/>
+    <circle cx="650.90" cy="282.96" r="1.86" fill="white" opacity="0.55"/>
+    <circle cx="760.52" cy="146.97" r="1.78" fill="white" opacity="0.69"/>
+    <circle cx="692.98" cy="189.19" r="1.36" fill="white" opacity="0.65"/>
+    <circle cx="655.82" cy="95.13" r="1.69" fill="white" opacity="0.61"/>
+    <circle cx="664.41" cy="157.99" r="1.42" fill="white" opacity="0.41"/>
+    <circle cx="904.09" cy="329.81" r="1.96" fill="white" opacity="0.79"/>
+    <circle cx="729.67" cy="317.94" r="1.73" fill="white" opacity="0.36"/>
+    <circle cx="1057.92" cy="313.74" r="1.01" fill="white" opacity="0.40"/>
+    <circle cx="1070.43" cy="117.58" r="1.48" fill="white" opacity="0.25"/>
+    <circle cx="657.61" cy="212.96" r="2.97" fill="white" opacity="0.82"/>
+    <circle cx="919.53" cy="8.22" r="1.64" fill="white" opacity="0.70"/>
+    <circle cx="1105.05" cy="219.96" r="1.46" fill="white" opacity="0.55"/>
+    <circle cx="904.72" cy="215.69" r="1.53" fill="white" opacity="0.79"/>
+    <circle cx="1140.29" cy="55.78" r="1.58" fill="white" opacity="0.75"/>
+    <circle cx="792.24" cy="324.70" r="2.03" fill="white" opacity="0.65"/>
+    <circle cx="1033.15" cy="73.64" r="1.57" fill="white" opacity="0.40"/>
+    <circle cx="1021.06" cy="238.77" r="1.26" fill="white" opacity="0.76"/>
+    <circle cx="872.48" cy="82.98" r="1.87" fill="white" opacity="0.81"/>
+    <circle cx="951.36" cy="214.91" r="2.84" fill="white" opacity="0.80"/>
+    <circle cx="1064.65" cy="143.67" r="2.18" fill="white" opacity="0.76"/>
+    <circle cx="1080.92" cy="199.58" r="1.69" fill="white" opacity="0.46"/>
+    <circle cx="1050.75" cy="193.78" r="1.03" fill="white" opacity="0.65"/>
+    <circle cx="1145.65" cy="274.42" r="2.79" fill="white" opacity="0.77"/>
+    <circle cx="937.24" cy="271.46" r="1.76" fill="white" opacity="0.31"/>
+    <circle cx="834.54" cy="107.37" r="2.87" fill="white" opacity="0.64"/>
+    <circle cx="941.01" cy="214.01" r="1.25" fill="white" opacity="0.55"/>
+    <circle cx="1030.85" cy="135.59" r="1.49" fill="white" opacity="0.48"/>
+    <circle cx="817.83" cy="235.74" r="1.28" fill="white" opacity="0.30"/>
+    <circle cx="811.55" cy="239.35" r="2.52" fill="white" opacity="0.63"/>
+    <circle cx="1163.11" cy="125.77" r="1.06" fill="white" opacity="0.53"/>
+    <circle cx="885.68" cy="61.70" r="2.33" fill="white" opacity="0.44"/>
+    <path d="M380 344Q574 344 698 190T1210 65L1210 172Q980 80 780 245T380 344" fill="url(#rays)"/>
+    <path d="M230 344C530 267 615 384 782 230S1064 216 1200 36V90C1066 266 964 190 814 292S456 302 230 360" fill="url(#rays)" opacity=".66"/>
+    <path d="M620 337Q689 327 802 233T1200 90" fill="none" stroke="#93FFDF" stroke-opacity=".4" stroke-width="2"/>
+    <g transform="translate(799 24) scale(1.15)">
+    <defs>
+      <linearGradient id="night" x2="0" y2="1"><stop stop-color="#132139"/><stop offset="1" stop-color="#382C60"/></linearGradient>
+      <radialGradient id="dawn"><stop stop-color="#FFD394" stop-opacity=".86"/><stop offset="1" stop-color="#FFCB84" stop-opacity="0"/></radialGradient>
+      <linearGradient gradientUnits="userSpaceOnUse" id="light0" x1="0" y1="195.98" x2="0" y2="105.69">
+        <stop stop-color="#C3AAFF" stop-opacity=".82"/><stop offset=".28" stop-color="#A176FF" stop-opacity=".5"/><stop offset="1" stop-color="#A176FF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient gradientUnits="userSpaceOnUse" id="light1" x1="0" y1="155.52" x2="0" y2="75.35">
+        <stop stop-color="#91CCFF" stop-opacity=".82"/><stop offset=".28" stop-color="#54B5FF" stop-opacity=".5"/><stop offset="1" stop-color="#54B5FF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient gradientUnits="userSpaceOnUse" id="light2" x1="0" y1="115.06" x2="0" y2="45.01">
+        <stop stop-color="#A2FFE1" stop-opacity=".82"/><stop offset=".28" stop-color="#6BFFCC" stop-opacity=".5"/><stop offset="1" stop-color="#6BFFCC" stop-opacity="0"/>
+      </linearGradient>
+    <clipPath id="sky"><circle cx="128" cy="128" r="119"/></clipPath>
+    </defs>
+    <g clip-path="url(#sky)">
+    <circle cx="128.00" cy="128.00" r="119.00" fill="url(#night)" opacity="1.00"/>
+    <circle cx="128.00" cy="113.80" r="2.07" fill="white" opacity="0.47"/>
+    <circle cx="42.61" cy="127.46" r="3.01" fill="white" opacity="0.73"/>
+    <circle cx="161.17" cy="71.90" r="3.94" fill="white" opacity="0.66"/>
+    <circle cx="135.41" cy="215.18" r="2.35" fill="white" opacity="0.37"/>
+    <circle cx="72.97" cy="62.00" r="3.28" fill="white" opacity="0.28"/>
+    <circle cx="161.00" cy="114.22" r="4.22" fill="white" opacity="0.52"/>
+    <circle cx="59.03" cy="175.52" r="2.63" fill="white" opacity="0.74"/>
+    <circle cx="134.16" cy="51.30" r="3.56" fill="white" opacity="0.62"/>
+    <circle cx="192.20" cy="199.25" r="4.50" fill="white" opacity="0.33"/>
+    <circle cx="46.93" cy="98.72" r="2.90" fill="white" opacity="0.30"/>
+    <circle cx="167.57" cy="89.06" r="3.84" fill="white" opacity="0.57"/>
+    <circle cx="101.84" cy="208.52" r="2.25" fill="white" opacity="0.75"/>
+    <circle cx="95.67" cy="50.65" r="3.18" fill="white" opacity="0.57"/>
+    <polygon points="9.0,205.2 22.2,204.7 35.4,199.2 48.7,189.9 61.9,178.8 75.1,168.2 88.3,160.3 101.6,156.3 114.8,156.3 128.0,159.7 141.2,164.9 154.4,170.4 167.7,175.1 180.9,178.3 194.1,180.4 207.3,182.2 220.6,184.5 233.8,187.6 247.0,191.5 247.0,125.4 233.8,115.4 220.6,117.6 207.3,129.3 194.1,142.0 180.9,146.5 167.7,138.2 154.4,119.9 141.2,99.8 128.0,87.5 114.8,88.7 101.6,102.1 88.3,120.9 75.1,136.3 61.9,142.7 48.7,140.6 35.4,135.0 22.2,132.6 9.0,136.8" fill="url(#light0)"/>
+    <polygon points="9.0,124.8 22.2,124.5 35.4,125.8 48.7,129.6 61.9,136.1 75.1,144.5 88.3,153.2 101.6,160.4 114.8,164.1 128.0,163.1 141.2,157.3 154.4,147.7 167.7,136.3 180.9,125.5 194.1,117.4 207.3,113.6 220.6,114.2 233.8,118.5 247.0,124.9 247.0,67.7 233.8,56.3 220.6,57.1 207.3,68.7 194.1,84.8 180.9,98.1 167.7,104.2 154.4,103.6 141.2,100.8 128.0,101.0 114.8,106.3 101.6,114.4 88.3,119.8 75.1,117.0 61.9,104.7 48.7,86.6 35.4,70.2 22.2,62.5 9.0,66.3" fill="url(#light1)"/>
+    <polygon points="9.0,99.7 22.2,91.8 35.4,86.2 48.7,83.5 61.9,83.2 75.1,84.2 88.3,85.5 101.6,86.4 114.8,86.8 128.0,87.3 141.2,88.9 154.4,92.4 167.7,98.1 180.9,105.5 194.1,113.2 207.3,119.5 220.6,122.5 233.8,121.1 247.0,115.0 247.0,66.8 233.8,69.0 220.6,75.1 207.3,82.4 194.1,86.2 180.9,82.6 167.7,70.9 154.4,55.1 141.2,41.3 128.0,35.3 114.8,38.7 101.6,48.4 88.3,57.9 75.1,61.3 61.9,56.6 48.7,47.1 35.4,39.3 22.2,39.8 9.0,51.1" fill="url(#light2)"/>
+    <circle cx="128.00" cy="243.00" r="125.00" fill="url(#dawn)" opacity="1.00"/>
+    <circle cx="128.00" cy="244.00" r="35.70" fill="#FFEFDA" opacity="1.00"/>
+    </g>
+    <circle cx="128" cy="128" r="119" fill="none" stroke="#ADB7DA" stroke-width="3" stroke-opacity=".5"/>
+    </g>
+    <g transform="translate(1049 265) scale(2.55)">
+      <circle r="17" fill="none" stroke="url(#glass)" stroke-width="1.4" stroke-dasharray="1.4 2"/>
+      <path d="M0 0L23 9.5 12 12 9.5 23Z" stroke="#10182F" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 0L23 9.5 12 12 9.5 23Z" fill="url(#glass)" stroke="white" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+    </g>
+    <rect x="62" y="72.0" width="6" height="10" rx="3" fill="#6BFFCC" />
+    <rect x="73" y="63.5" width="6" height="27" rx="3" fill="#6BFFCC" />
+    <rect x="84" y="55.5" width="6" height="43" rx="3" fill="#6BFFCC" />
+    <rect x="95" y="68.0" width="6" height="18" rx="3" fill="#6BFFCC" />
+    <rect x="106" y="60.5" width="6" height="33" rx="3" fill="#6BFFCC" />
+    <rect x="117" y="70.0" width="6" height="14" rx="3" fill="#6BFFCC" />
+    <text x="148" y="86" font-size="25" fill="#6BFFCC" font-weight="600" text-anchor="start">WINDOWS   /   RUST</text>
+    <text x="54" y="203" font-size="110" fill="white" font-weight="600" text-anchor="start">SkyRush 2</text>
+    <text x="63" y="269" font-size="38" fill="#DEEAFF" font-weight="400" text-anchor="start">Control your apps by voice or text</text>
+
+  </g>
+</svg>

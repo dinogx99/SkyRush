@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Join the club</title>
+<style>body{font:15px system-ui;margin:30px;max-width:560px}label{display:block;margin:12px 0}input,select{padding:6px}</style>
+<h1>Join the club</h1><form id="f"><label>Full name <input name="name"></label><label>City <input name="city"></label><label>I am a <select name="kind" aria-label="I am a"><option>Choose…</option><option>Teacher</option><option>Student</option><option>Engineer</option></select></label>
+<fieldset><legend>Newsletter</legend><label><input type="radio" name="news" value="daily"> Every day</label><label><input type="radio" name="news" value="weekly"> Once a week</label><label><input type="radio" name="news" value="never" checked> Never</label></fieldset>
+<label><input type="checkbox" name="terms"> I accept the rules of the club</label><button>Save</button> <button type="reset">Reset</button></form><p id="r" role="status"></p>
+<script>
+const log=t=>fetch('/log?'+encodeURIComponent(t));f.onreset=()=>log('reset');
+f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));if(!d.name||d.kind=='Choose…'||!d.terms){r.textContent='Something is missing';log('missing');return}log(['saved',d.name,d.city,d.kind,d.news].join('|'));r.textContent='Saved. Welcome, '+d.name}
+</script></html>

@@ -1,0 +1,6 @@
+# Synthetic intent examples for trial sense. Keep personal samples local.
+# @ foreground | current task | previous context | pending question
+@ Notes | | |
+open calculator = Open Calculator
+@ Notes | writing a note | |
+stop = Stop
